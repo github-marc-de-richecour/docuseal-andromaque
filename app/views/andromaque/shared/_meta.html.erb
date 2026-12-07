@@ -1,0 +1,27 @@
+<%# Surcharge Andromaque : titre, description, aperçu et favicons à la marque. %>
+<% if Docuseal.demo? || (request.path != '/' && !devise_controller?) %>
+  <meta name="robots" content="noindex">
+<% end %>
+<% brand = Andromaque.config.brand_name %>
+<% title = content_for(:html_title) || brand %>
+<% description = content_for(:html_description) || "#{brand} · Signature électronique de documents" %>
+<meta name="description" content="<%= description %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="<%= root_url %>">
+<meta property="og:site_name" content="<%= brand %>">
+<% if content_for(:disable_image_preview) %>
+  <meta property="og:image" content="">
+  <meta name="twitter:image" content="">
+<% else %>
+  <meta property="og:image" content="<%= content_for(:preview_image_url).presence || "#{root_url.chomp('/')}#{Andromaque.config.logo_path}" %>">
+  <meta name="twitter:image" content="<%= content_for(:preview_image_url).presence || "#{root_url.chomp('/')}#{Andromaque.config.logo_path}" %>">
+<% end %>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<%= title %>">
+<meta name="twitter:description" content="<%= description %>">
+<link rel="apple-touch-icon" sizes="180x180" href="/andromaque/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/andromaque/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/andromaque/favicon.svg">
+<meta name="theme-color" content="#FDFCFA">

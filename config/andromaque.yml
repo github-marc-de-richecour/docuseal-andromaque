@@ -1,0 +1,63 @@
+# Personnalisation « Andromaque Conseil » du fork DocuSeal.
+#
+# Ce fichier est lu au démarrage par config/initializers/andromaque.rb.
+# - Fichier complémentaire : ENV ANDROMAQUE_CONFIG_PATH (ex. monté en volume ou en secret Cloud Run) ;
+#   ses clés remplacent celles d'ici, les autres gardent ces valeurs.
+# - Chaque clé est surchargeable par une variable d'environnement ANDROMAQUE_<CLÉ EN MAJUSCULES>
+#   (ex. ANDROMAQUE_BRAND_NAME, ANDROMAQUE_INVITATION_SUBJECT, ANDROMAQUE_INVITATION_BODY…).
+#
+# Variables utilisables dans les objets et corps d'emails :
+#   {nom}      nom du signataire (repli sur son email si le nom est vide)
+#   {document} nom de la soumission, à défaut nom du modèle
+#   {lien}     lien de signature personnel du signataire
+# Les variables DocuSeal d'origine ({submitter.name}, {template.name}, {submitter.link}…) restent utilisables.
+
+brand_name: "Andromaque Conseil"
+tagline: "Andromaque Conseil · Conseil, formation et logiciels IA pour PME"
+# Code source de cette version modifiée (exigence AGPL-3.0 §13).
+source_url: "https://github.com/github-marc-de-richecour/docuseal-andromaque"
+mail_from: "Andromaque Conseil <signature@andromaque-conseil.fr>"
+# Adresse de réponse des emails aux signataires. Vide : les réponses vont à mail_from.
+reply_to: ""
+# Fichiers servis depuis public/.
+logo_path: "/andromaque/logo.png"
+logo_svg_path: "/andromaque/logo.svg"
+
+invitation_subject: "Document à signer : {document}"
+invitation_body: |
+  Bonjour {nom},
+
+  Andromaque Conseil vous invite à signer électroniquement le document « {document} ».
+
+  Vous pouvez le consulter et le signer en cliquant sur le lien ci-dessous :
+  {lien}
+
+  La signature ne prend que quelques minutes et ne demande pas de créer de compte. Pour toute question, il vous suffit de répondre à cet email.
+
+  Bien cordialement,
+  Andromaque Conseil
+
+reminder_subject: "Rappel : document à signer : {document}"
+reminder_body: |
+  Bonjour {nom},
+
+  Nous nous permettons de vous rappeler que le document « {document} » est toujours en attente de votre signature.
+
+  Vous pouvez le signer ici :
+  {lien}
+
+  Si vous l'avez déjà fait, merci de ne pas tenir compte de ce message.
+
+  Bien cordialement,
+  Andromaque Conseil
+
+completed_subject: "Votre document signé : {document}"
+completed_body: |
+  Bonjour {nom},
+
+  Merci pour votre signature. Vous trouverez ci-joint votre exemplaire du document « {document} », accompagné de son certificat de signature.
+
+  Nous vous conseillons de le conserver pour vos archives.
+
+  Bien cordialement,
+  Andromaque Conseil

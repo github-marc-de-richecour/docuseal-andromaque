@@ -1,0 +1,8 @@
+<%# Pied de page Andromaque des pages publiques. Le lien « Code source » répond à l'AGPL-3.0 §13. %>
+<div class="andromaque-footer" style="text-align: center; font-size: 12px; line-height: 1.5; color: #6b7280; padding: 4px 8px 12px;">
+  <span><%= Andromaque.config.tagline %></span>
+  <% if Andromaque.config.source_url.present? %>
+    <br>
+    <a href="<%= Andromaque.config.source_url %>" target="_blank" rel="noopener" style="text-decoration: underline; color: inherit;">Code source</a>
+  <% end %>
+</div>

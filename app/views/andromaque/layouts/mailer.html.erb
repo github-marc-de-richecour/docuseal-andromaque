@@ -1,0 +1,31 @@
+<%# Surcharge Andromaque du gabarit de tous les emails : logo en en-tête, pied de page commun.
+    La mention DocuSeal d'origine (shared/mailer_attribution) est conservée en petit sous notre pied de page. %>
+<% content = yield %>
+<% base_url = root_url.chomp('/') %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style></style>
+  </head>
+  <body dir="<%= TextUtils.rtl?(content) ? 'rtl' : 'auto' %>" style="margin: 0; padding: 0; background-color: #FDFCFA;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; color: #0B1A36;">
+      <% if Andromaque.config.logo_path.present? %>
+        <p style="margin: 0 0 24px 0;">
+          <img src="<%= base_url %><%= Andromaque.config.logo_path %>" alt="<%= Andromaque.config.brand_name %>" width="200" style="display: block; width: 200px; height: auto; border: 0;">
+        </p>
+      <% end %>
+      <%= content %>
+      <div style="margin-top: 32px; padding-top: 12px; border-top: 1px solid #F1EBE0; font-size: 12px; line-height: 1.5; color: #6b7280;">
+        <p style="margin: 0;"><%= Andromaque.config.tagline %></p>
+        <% if Andromaque.config.source_url.present? %>
+          <p style="margin: 4px 0 0 0;"><a href="<%= Andromaque.config.source_url %>" style="color: #6b7280; text-decoration: underline;">Code source</a></p>
+        <% end %>
+        <div style="margin-top: 8px; font-size: 11px; color: #9ca3af;">
+          <%= render partial: 'shared/mailer_attribution' %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

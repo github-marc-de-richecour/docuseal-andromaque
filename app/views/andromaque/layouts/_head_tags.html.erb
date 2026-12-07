@@ -1,0 +1,9 @@
+<%# Surcharge Andromaque : titre par défaut à la marque (au lieu de « DocuSeal »). %>
+<title>
+  <%= turbo_native_app? ? content_for(:native_title) : (content_for(:html_title) || Andromaque.config.brand_name) %>
+</title>
+<%= render 'shared/meta' %>
+<% if turbo_native_app? %>
+  <meta name="turbo-cache-control" content="no-preview">
+  <%= render 'layouts/native_styles' %>
+<% end %>
