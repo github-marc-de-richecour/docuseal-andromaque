@@ -1,0 +1,20 @@
+<%# Surcharge Andromaque : à la place de l'encart « Débloquer avec DocuSeal Pro », affiche la marque
+    réellement utilisée sur les pages de signature et dans les emails. Elle est fournie par la couche
+    Andromaque (config/andromaque.yml, ANDROMAQUE_CONFIG_PATH ou variables ANDROMAQUE_*), pas par une
+    fonction Pro : aucun code ni contrôle de licence DocuSeal n'est utilisé ou contourné. %>
+<div class="card bg-base-200 my-4">
+  <div class="card-body p-5 space-y-3">
+    <div class="bg-white rounded-xl p-4 flex items-center justify-center">
+      <img src="<%= Andromaque.config.logo_svg_path %>" alt="<%= Andromaque.config.brand_name %>" style="height: 56px; width: auto; max-width: 100%;">
+    </div>
+    <p>
+      <span class="font-semibold"><%= Andromaque.config.brand_name %></span>
+      — ce nom et ce logo s'affichent en en-tête des pages de signature et dans les emails envoyés aux signataires.
+    </p>
+    <p class="text-sm opacity-70">
+      Pour les changer : clés <code>brand_name</code> et <code>logo_svg_path</code> / <code>logo_path</code>
+      (variables <code>ANDROMAQUE_BRAND_NAME</code>, <code>ANDROMAQUE_LOGO_SVG_PATH</code>, <code>ANDROMAQUE_LOGO_PATH</code>),
+      puis redémarrer le service.
+    </p>
+  </div>
+</div>

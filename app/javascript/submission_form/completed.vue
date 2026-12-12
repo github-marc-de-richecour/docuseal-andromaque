@@ -98,7 +98,7 @@
     </div>
     <div
       v-if="attribution"
-      class="text-center mt-4"
+      class="text-center mt-4 text-xs opacity-60"
     >
       {{ t('powered_by') }}
       <a

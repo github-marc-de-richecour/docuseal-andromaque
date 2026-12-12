@@ -1,4 +1,7 @@
 <%# Surcharge Andromaque : l'attribution DocuSeal d'origine est conservée telle quelle
-    (obligatoire, LICENSE_ADDITIONAL_TERMS / AGPL-3.0 §7(b)), suivie de notre pied de page. %>
-<%= render 'shared/powered_by', with_counter: local_assigns[:with_counter], link_path: local_assigns[:link_path] %>
+    (obligatoire, LICENSE_ADDITIONAL_TERMS / AGPL-3.0 §7(b)) : même texte, même lien, toujours visible,
+    seulement affichée en petit dans le pied de page, suivie de notre pied de page. %>
+<div class="andromaque-powered-by" style="font-size: 11px; line-height: 1.4; color: #9ca3af; padding-top: 8px;">
+  <%= render 'shared/powered_by', with_counter: local_assigns[:with_counter], link_path: local_assigns[:link_path] %>
+</div>
 <%= render 'andromaque/footer' %>

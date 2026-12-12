@@ -18,9 +18,10 @@ Les modifications sont isolées pour faciliter la reprise des versions DocuSeal 
 | `config/initializers/andromaque.rb` | Module `Andromaque` (`Andromaque.config`), surcharges des emails, priorité des vues. |
 | `app/views/andromaque/**` | Surcharges de vues, prioritaires sur `app/views` (via `prepend_view_path`). |
 | `public/andromaque/**` | Logo (SVG/PNG) et favicons. |
+| `app/javascript/submission_form/completed.vue` | Seule retouche d'un fichier d'origine : classe CSS de la ligne « Powered by DocuSeal » de l'écran de fin de signature (`text-xs opacity-60`), texte et lien inchangés. |
 | `spec/mailers/andromaque_submitter_mailer_spec.rb` | Tests des emails. |
 
-Aucun fichier DocuSeal d'origine n'est modifié. Aucune vérification de licence ni fonction Pro/Enterprise
+Aucun fichier DocuSeal d'origine n'est modifié, sauf la classe CSS indiquée ci-dessus. Aucune vérification de licence ni fonction Pro/Enterprise
 n'est touchée ou réactivée.
 
 ### Marque
@@ -30,9 +31,13 @@ n'est touchée ou réactivée.
 - Titre des pages : « <document> | Andromaque Conseil » ; favicon et métadonnées de partage à la marque.
 - Pied de page discret sur les pages publiques et les emails : slogan puis lien « Code source ».
 - **Attribution DocuSeal conservée** : la mention « Powered by DocuSeal » des pages publiques est obligatoire
-  (`LICENSE_ADDITIONAL_TERMS`, AGPL-3.0 §7(b)) et reste affichée au-dessus de notre pied de page.
+  (`LICENSE_ADDITIONAL_TERMS`, AGPL-3.0 §7(b)) et reste affichée, texte et lien inchangés, en petit (11 px, gris)
+  au-dessus de notre pied de page.
   La ligne DocuSeal des emails est également conservée, en petit, sous notre pied de page.
-- L'interface d'administration (connexion, tableau de bord) n'est pas modifiée.
+- Paramètres > Personnalisation > Logo de l'entreprise : l'encart « Débloquer avec DocuSeal Pro » est remplacé
+  par l'aperçu du logo et du nom Andromaque réellement utilisés (`personalization_settings/_logo_form`).
+  Ils se règlent par la configuration Andromaque, pas par un envoi de fichier dans l'interface.
+- Le reste de l'interface d'administration (connexion, tableau de bord) n'est pas modifié.
 
 ### Emails aux signataires
 
@@ -85,7 +90,7 @@ git merge <nouvelle-version>
 ```
 
 Puis vérifier que les vues surchargées existent toujours sous le même nom dans `app/views`
-(`submit_form/_docuseal_logo`, `start_form/_docuseal_logo`, `shared/_attribution`, `shared/_html_title`,
+(`submit_form/_docuseal_logo`, `personalization_settings/_logo_form`, `start_form/_docuseal_logo`, `shared/_attribution`, `shared/_html_title`,
 `shared/_meta`, `layouts/_head_tags`, `layouts/mailer`) et que `SubmitterMailer` garde les méthodes surchargées
 (`invitation_email`, `documents_copy_email`, `fetch_config_email_body`, `from_address_for_submitter`,
 `build_submitter_reply_to`), puis lancer `bundle exec rspec spec/mailers/andromaque_submitter_mailer_spec.rb`.
